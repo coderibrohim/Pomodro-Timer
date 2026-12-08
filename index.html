@@ -5,25 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pomodoro Timer</title>
     <link rel="stylesheet" href="./style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div class="container">
       <h1 class="title">Pomodoro</h1>
-
+      <button id="theme" class="theme-btn" aria-label="Rejimni almashtirish">
+        🌙
+      </button>
       <div class="modes">
         <button id="work" class="tab active">Ish 25</button>
         <button id="break" class="tab">Tanaffus 5</button>
       </div>
 
-      <div id="timer" class="timer">25:00</div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90" />
+          <circle class="ring-fg" id="ring" cx="100" cy="100" r="90" />
+        </svg>
+        <div id="timer" class="timer">25:00</div>
+      </div>
       <p id="message"></p>
 
       <div class="controls">
         <button id="start">Start</button>
         <button id="stop">Stop</button>
         <button id="reset">Reset</button>
+      </div>
+      <div class="settings">
+        <label>
+          Ish (daqiqa)
+          <input type="number" id="workInput" value="25" min="1" max="120" />
+        </label>
+        <label>
+          Tanaffus (daqiqa)
+          <input type="number" id="breakInput" value="5" min="1" max="60" />
+        </label>
+      </div>
+      <div class="ambient">
+        <h2 class="ambient-title">Fon tovushlari</h2>
+        <div id="ambientList"></div>
       </div>
     </div>
     <script src="./app.js"></script>

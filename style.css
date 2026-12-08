@@ -75,13 +75,45 @@ body {
 }
 
 /* Taymer */
+.ring-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 28px auto 12px;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* tepadan boshlansin */
+}
+
+.ring-bg,
+.ring-fg {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.ring-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
 .timer {
-  margin: 32px 0 8px;
-  font-size: 88px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 56px;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: 2px;
-  font-variant-numeric: tabular-nums; /* raqamlar o'zgarganda siljimaydi */
+  font-variant-numeric: tabular-nums;
 }
 
 #message {
@@ -138,6 +170,108 @@ body {
 
 @media (max-width: 480px) {
   .timer {
-    font-size: 64px;
+    font-size: 44px;
   }
+}
+body.light {
+  --bg-1: #e0e7ff;
+  --bg-2: #f8fafc;
+  --card: rgba(255, 255, 255, 0.7);
+  --border: rgba(15, 23, 42, 0.1);
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+body.light .ring-bg {
+  stroke: rgba(15, 23, 42, 0.1);
+}
+
+body.light .modes {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.container {
+  position: relative; /* tugma burchakka joylashishi uchun */
+}
+
+.theme-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.settings {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.settings label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.settings input {
+  padding: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  text-align: center;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.settings input:focus {
+  border-color: var(--accent);
+}
+.ambient {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.ambient-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sound-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.sound-name {
+  width: 110px;
+  font-size: 15px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.sound-row.on .sound-name {
+  opacity: 1;
+}
+
+.sound-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
